@@ -22,7 +22,7 @@ type=文本:string
 description=?
 
 // 工具定义清单：返回 OpenAI function 数组。
-[f]main
+[函数]工具清单
 @[
 @工具定义{
     function:@工具函数{

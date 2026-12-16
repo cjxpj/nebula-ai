@@ -1,0 +1,7 @@
+{
+  "title": "AI协作",
+  "icon": "Setting",
+  "group": "设置",
+  "order": 1,
+  "page": "index.html"
+}
