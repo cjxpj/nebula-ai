@@ -251,7 +251,7 @@
   function providerOf(base) { const cur = normBase(base); return cur ? providers.find((p) => normBase(p.base_url) === cur) || null : null }
   function uid() { return 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) }
 
-  let form = { open: false, current_id: '', timeout: 120, inline_complete: true, approval_mode: 'auto', auto_continue: true, auto_continue_max: 8, default_agent_id: '', models: [] }
+  let form = { open: false, current_id: '', timeout: 120, inline_complete: false, approval_mode: 'auto', auto_continue: true, auto_continue_max: 8, default_agent_id: '', models: [] }
   let loadFailed = false
   let saving = false
   let testingId = ''
@@ -267,7 +267,7 @@
       form.open = Boolean(data.open)
       form.current_id = data.current_id || ''
       form.timeout = data.timeout || 120
-      form.inline_complete = data.inline_complete !== undefined ? Boolean(data.inline_complete) : true
+      form.inline_complete = data.inline_complete !== undefined ? Boolean(data.inline_complete) : false
       form.approval_mode = data.approval_mode || 'auto'
       form.auto_continue = data.auto_continue !== undefined ? Boolean(data.auto_continue) : true
       form.auto_continue_max = Number(data.auto_continue_max) > 0 ? Math.floor(Number(data.auto_continue_max)) : 0
