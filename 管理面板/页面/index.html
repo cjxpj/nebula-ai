@@ -1,8 +1,8 @@
 <link rel="stylesheet" href="./style.css">
 <div class="wrap">
   <div class="bar">
-    <div class="bar-item"><span class="bar-label">启用 AI</span><label class="sw"><input id="open" type="checkbox"> 开启</label></div>
-    <div class="bar-item"><span class="bar-label">代码补全</span><label class="sw"><input id="inline_complete" type="checkbox"> 开启</label></div>
+    <div class="bar-item"><span class="bar-label">启用 AI</span><label class="nb-check"><input id="open" type="checkbox"> 开启</label></div>
+    <div class="bar-item"><span class="bar-label">代码补全</span><label class="nb-check"><input id="inline_complete" type="checkbox"> 开启</label></div>
     <div class="bar-item"><span class="bar-label">超时时间</span><input id="timeout" type="number" min="5" max="600" style="width:90px"><span class="bar-hint">秒</span></div>
     <div class="bar-item"><span class="bar-label">默认审批</span>
       <select id="approval_mode" style="width:260px">
@@ -11,9 +11,9 @@
         <option value="full">完全访问（全部自动执行）</option>
       </select>
     </div>
-    <div class="bar-item"><span class="bar-label">自动继续</span><label class="sw"><input id="auto_continue" type="checkbox"> 开启</label></div>
+    <div class="bar-item"><span class="bar-label">自动继续</span><label class="nb-check"><input id="auto_continue" type="checkbox"> 开启</label></div>
     <div class="bar-item"><span class="bar-label">自动继续次数</span><input id="auto_continue_max" type="number" min="0" max="999" style="width:80px"><span class="bar-hint">次，0 表示不限制</span></div>
-    <div class="bar-item"><span class="bar-label">项目记忆</span><button id="memoryBtn" class="btn small" type="button">编辑记忆</button><span id="memorySummary" class="bar-hint">未设置</span></div>
+    <div class="bar-item"><span class="bar-label">项目记忆</span><button id="memoryBtn" class="nb-btn nb-btn-small" type="button">编辑记忆</button><span id="memorySummary" class="bar-hint">未设置</span></div>
   </div>
   <div class="tabs">
     <button class="tab active" data-tab="model" type="button">模型列表<span class="count" id="cModels">0</span></button>
@@ -21,47 +21,47 @@
     <button class="tab" data-tab="skill" type="button">技能列表<span class="count" id="cSkills">0</span></button>
   </div>
   <div id="paneModel">
-    <div class="section-head"><button id="addModel" class="btn primary" type="button">添加模型</button></div>
+    <div class="section-head"><button id="addModel" class="nb-btn nb-btn-primary" type="button">添加模型</button></div>
     <div id="models" class="list"></div>
   </div>
   <div id="paneAgent" style="display:none">
-    <div class="section-head"><button id="addAgent" class="btn primary" type="button">添加智能体</button></div>
+    <div class="section-head"><button id="addAgent" class="nb-btn nb-btn-primary" type="button">添加智能体</button></div>
     <div id="agents" class="list"></div>
   </div>
   <div id="paneSkill" style="display:none">
-    <div class="section-head"><button id="addSkill" class="btn primary" type="button">添加技能</button></div>
+    <div class="section-head"><button id="addSkill" class="nb-btn nb-btn-primary" type="button">添加技能</button></div>
     <div id="skills" class="list"></div>
   </div>
 </div>
 
 <div id="modelMask" class="mask">
-  <div class="dialog">
+  <div class="nb-dialog">
     <h3 id="modelTitle">添加模型</h3>
-    <div class="field"><label>服务商预设</label>
+    <div class="nb-field"><label>服务商预设</label>
       <select id="f_provider"><option value="">自定义</option></select>
-      <div class="hint">不选择预设时，直接填写下方接口地址与模型名即为自定义</div>
+      <div class="nb-hint">不选择预设时，直接填写下方接口地址与模型名即为自定义</div>
     </div>
     <div class="row2">
-      <div class="field"><label>名称</label><input id="f_m_name" type="text" placeholder="列表展示名称，如 DeepSeek"></div>
-      <div class="field"><label>接口地址</label><input id="f_m_url" type="text" placeholder="https://api.deepseek.com/v1"></div>
+      <div class="nb-field"><label>名称</label><input id="f_m_name" type="text" placeholder="列表展示名称，如 DeepSeek"></div>
+      <div class="nb-field"><label>接口地址</label><input id="f_m_url" type="text" placeholder="https://api.deepseek.com/v1"></div>
     </div>
-    <div class="field"><label>密钥</label>
+    <div class="nb-field"><label>密钥</label>
       <input id="f_m_key" type="password" placeholder="sk-...（本地服务可留空）" autocomplete="off">
-      <div id="keyHint" class="hint" style="display:none">已保存密钥 <button id="clearKey" class="btn small" type="button">清除已保存密钥</button></div>
+      <div id="keyHint" class="nb-hint" style="display:none">已保存密钥 <button id="clearKey" class="nb-btn nb-btn-small" type="button">清除已保存密钥</button></div>
     </div>
     <div class="row2">
-      <div class="field"><label>模型</label><input id="f_m_model" type="text" placeholder="选择或输入模型名"></div>
-      <div class="field"><label>推理模型</label><input id="f_m_rmodel" type="text" placeholder="留空则沿用上方模型"></div>
+      <div class="nb-field"><label>模型</label><input id="f_m_model" type="text" placeholder="选择或输入模型名"></div>
+      <div class="nb-field"><label>推理模型</label><input id="f_m_rmodel" type="text" placeholder="留空则沿用上方模型"></div>
     </div>
     <div class="row2">
-      <div class="field"><label>上下文输入长度</label><input id="f_m_ctx" type="number" min="1"><div class="hint" id="ctxHint"></div></div>
-      <div class="field"><label>最大输出长度</label><input id="f_m_max" type="number" min="1"><div class="hint" id="maxHint"></div></div>
+      <div class="nb-field"><label>上下文输入长度</label><input id="f_m_ctx" type="number" min="1"><div class="nb-hint" id="ctxHint"></div></div>
+      <div class="nb-field"><label>最大输出长度</label><input id="f_m_max" type="number" min="1"><div class="nb-hint" id="maxHint"></div></div>
     </div>
     <div class="row2">
-      <div class="field"><label>请求频率上限（次/分，0 不限）</label><input id="f_m_rate" type="number" min="0"></div>
-      <div class="field"><label>并发上限</label><input id="f_m_conc" type="number" min="1"></div>
+      <div class="nb-field"><label>请求频率上限（次/分，0 不限）</label><input id="f_m_rate" type="number" min="0"></div>
+      <div class="nb-field"><label>并发上限</label><input id="f_m_conc" type="number" min="1"></div>
     </div>
-    <div class="field"><label>推理强度</label>
+    <div class="nb-field"><label>推理强度</label>
       <select id="f_m_effort">
         <option value="">默认（不指定，由模型决定）</option>
         <option value="low">低（更快，适合简单任务）</option>
@@ -71,72 +71,72 @@
       </select>
     </div>
     <div class="row2">
-      <label class="sw"><input id="f_m_vision" type="checkbox"> 视觉能力</label>
-      <label class="sw"><input id="f_m_reasoning" type="checkbox"> 思考模式</label>
+      <label class="nb-check"><input id="f_m_vision" type="checkbox"> 视觉能力</label>
+      <label class="nb-check"><input id="f_m_reasoning" type="checkbox"> 思考模式</label>
     </div>
-    <div class="dialog-foot">
-      <button id="modelCancel" class="btn" type="button">取消</button>
-      <button id="modelConfirm" class="btn primary" type="button">确定</button>
+    <div class="nb-dialog-foot">
+      <button id="modelCancel" class="nb-btn" type="button">取消</button>
+      <button id="modelConfirm" class="nb-btn nb-btn-primary" type="button">确定</button>
     </div>
   </div>
 </div>
 
 <div id="agentMask" class="mask">
-  <div class="dialog">
+  <div class="nb-dialog">
     <h3 id="agentTitle">添加智能体</h3>
-    <div class="field"><label>名称</label><input id="f_a_name" type="text" placeholder="智能体名称，如「网页词库」"></div>
-    <div class="field"><label>系统提示</label><textarea id="f_a_system" rows="4" placeholder="该智能体的角色设定与工作约定，留空则使用内置词库开发提示词"></textarea></div>
-    <div class="field"><label>工作提示词</label><textarea id="f_a_prompt" rows="5" placeholder="本智能体负责的词库场景与工作方式"></textarea></div>
+    <div class="nb-field"><label>名称</label><input id="f_a_name" type="text" placeholder="智能体名称，如「网页词库」"></div>
+    <div class="nb-field"><label>系统提示</label><textarea id="f_a_system" rows="4" placeholder="该智能体的角色设定与工作约定，留空则使用内置词库开发提示词"></textarea></div>
+    <div class="nb-field"><label>工作提示词</label><textarea id="f_a_prompt" rows="5" placeholder="本智能体负责的词库场景与工作方式"></textarea></div>
     <div class="row2">
-      <div class="field"><label>模型</label><input id="f_a_model" type="text" placeholder="留空则使用全局默认模型"></div>
-      <div class="field"><label>上下文策略</label>
+      <div class="nb-field"><label>模型</label><input id="f_a_model" type="text" placeholder="留空则使用全局默认模型"></div>
+      <div class="nb-field"><label>上下文策略</label>
         <select id="f_a_ctxmode"><option value="auto">按需附带（推荐）</option><option value="always">每轮附带当前词库</option><option value="never">从不附带</option></select>
       </div>
     </div>
     <div class="row2">
-      <div class="field"><label>思考模式</label>
+      <div class="nb-field"><label>思考模式</label>
         <select id="f_a_rmode"><option value="inherit">跟随全局</option><option value="on">开启</option><option value="off">关闭</option></select>
       </div>
-      <div class="field"><label>推理强度</label>
+      <div class="nb-field"><label>推理强度</label>
         <select id="f_a_effort">
           <option value="">默认（不指定，由模型决定）</option>
           <option value="low">低</option><option value="medium">中</option><option value="high">高</option><option value="max">最高</option>
         </select>
       </div>
     </div>
-    <div class="field"><label>推理模型</label><input id="f_a_rmodel" type="text" placeholder="留空则沿用上方模型"></div>
-    <div class="field"><label>可用技能</label><div id="agentSkills" class="skill-pick"></div><div class="hint">勾选的内置技能会进入本智能体的可用技能清单；自建技能始终全部可用</div></div>
-    <div class="dialog-foot">
-      <button id="agentCancel" class="btn" type="button">取消</button>
-      <button id="agentConfirm" class="btn primary" type="button">确定</button>
+    <div class="nb-field"><label>推理模型</label><input id="f_a_rmodel" type="text" placeholder="留空则沿用上方模型"></div>
+    <div class="nb-field"><label>可用技能</label><div id="agentSkills" class="skill-pick"></div><div class="nb-hint">勾选的内置技能会进入本智能体的可用技能清单；自建技能始终全部可用</div></div>
+    <div class="nb-dialog-foot">
+      <button id="agentCancel" class="nb-btn" type="button">取消</button>
+      <button id="agentConfirm" class="nb-btn nb-btn-primary" type="button">确定</button>
     </div>
   </div>
 </div>
 
 <div id="skillMask" class="mask">
-  <div class="dialog">
+  <div class="nb-dialog">
     <h3 id="skillTitle">添加技能</h3>
-    <div class="field"><label>名称</label><input id="f_s_name" type="text" placeholder="技能名称，如「词库优化流程」"></div>
-    <div class="field"><label>描述</label><textarea id="f_s_desc" rows="3" placeholder="说明「何时使用该技能」"></textarea></div>
-    <div class="field"><label>正文</label><textarea id="f_s_content" rows="12" placeholder="技能的具体步骤与约定"></textarea></div>
-    <div class="dialog-foot">
-      <button id="skillCancel" class="btn" type="button">取消</button>
-      <button id="skillConfirm" class="btn primary" type="button">确定</button>
+    <div class="nb-field"><label>名称</label><input id="f_s_name" type="text" placeholder="技能名称，如「词库优化流程」"></div>
+    <div class="nb-field"><label>描述</label><textarea id="f_s_desc" rows="3" placeholder="说明「何时使用该技能」"></textarea></div>
+    <div class="nb-field"><label>正文</label><textarea id="f_s_content" rows="12" placeholder="技能的具体步骤与约定"></textarea></div>
+    <div class="nb-dialog-foot">
+      <button id="skillCancel" class="nb-btn" type="button">取消</button>
+      <button id="skillConfirm" class="nb-btn nb-btn-primary" type="button">确定</button>
     </div>
   </div>
 </div>
 
 <div id="memoryMask" class="mask">
-  <div class="dialog">
+  <div class="nb-dialog">
     <h3>编辑项目记忆</h3>
-    <div class="field"><textarea id="f_memory" rows="14" placeholder="项目背景、约定、常用路径等长期信息"></textarea><div class="hint">全局一份，所有任务共享；每轮对话都会附带，供 AI 持续参考；留空表示不使用</div></div>
-    <div class="dialog-foot">
-      <button id="memoryCancel" class="btn" type="button">取消</button>
-      <button id="memoryConfirm" class="btn primary" type="button">保存</button>
+    <div class="nb-field"><textarea id="f_memory" rows="14" placeholder="项目背景、约定、常用路径等长期信息"></textarea><div class="nb-hint">全局一份，所有任务共享；每轮对话都会附带，供 AI 持续参考；留空表示不使用</div></div>
+    <div class="nb-dialog-foot">
+      <button id="memoryCancel" class="nb-btn" type="button">取消</button>
+      <button id="memoryConfirm" class="nb-btn nb-btn-primary" type="button">保存</button>
     </div>
   </div>
 </div>
-<div id="toast" class="toast"></div>
+<div id="toast" class="nb-toast"></div>
 <script>
 (async function () {
   const nebula = await window.__nebulaReady
@@ -174,7 +174,7 @@
   function toast(msg, isErr) {
     const el = $('toast')
     el.textContent = msg
-    el.className = 'toast' + (isErr ? ' err' : '')
+    el.className = 'nb-toast' + (isErr ? ' err' : '')
     el.style.display = 'block'
     clearTimeout(toastTimer)
     toastTimer = setTimeout(() => { el.style.display = 'none' }, 2800)
@@ -294,9 +294,9 @@
         <div class="card-main">
           <div class="card-title">
             <span class="card-name">${esc(m.name || m.model || '未命名模型')}</span>
-            ${cur ? '<span class="tag ok">当前</span>' : ''}
-            ${m.vision ? '<span class="tag">视觉</span>' : ''}
-            ${m.reasoning ? '<span class="tag warn">思考模式</span>' : ''}
+            ${cur ? '<span class="nb-tag ok">当前</span>' : ''}
+            ${m.vision ? '<span class="nb-tag">视觉</span>' : ''}
+            ${m.reasoning ? '<span class="nb-tag warn">思考模式</span>' : ''}
           </div>
           <div class="card-meta">
             <span>模型：${esc(m.model || '未填写')}</span>
@@ -308,9 +308,9 @@
           </div>
         </div>
         <div class="card-ops">
-          <button class="btn small" data-act="test">测试</button>
-          <button class="btn small" data-act="edit">编辑</button>
-          <button class="btn small danger" data-act="del">删除</button>
+          <button class="nb-btn nb-btn-small" data-act="test">测试</button>
+          <button class="nb-btn nb-btn-small" data-act="edit">编辑</button>
+          <button class="nb-btn nb-btn-small nb-btn-danger" data-act="del">删除</button>
         </div>
       </div>`
     }).join('')
@@ -326,8 +326,8 @@
         <div class="card-main">
           <div class="card-title">
             <span class="card-name">${esc(a.name || '未命名智能体')}</span>
-            ${def ? '<span class="tag ok">默认</span>' : ''}
-            ${a.builtin ? '<span class="tag info">内置</span>' : ''}
+            ${def ? '<span class="nb-tag ok">默认</span>' : ''}
+            ${a.builtin ? '<span class="nb-tag info">内置</span>' : ''}
           </div>
           <div class="card-meta">
             <span>模型：${esc(a.model || '全局默认')}</span>
@@ -339,8 +339,8 @@
           </div>
         </div>
         <div class="card-ops">
-          <button class="btn small" data-act="edit">编辑</button>
-          ${a.builtin ? '<span class="tip">随程序分发，不可删除</span>' : '<button class="btn small danger" data-act="del">删除</button>'}
+          <button class="nb-btn nb-btn-small" data-act="edit">编辑</button>
+          ${a.builtin ? '<span class="tip">随程序分发，不可删除</span>' : '<button class="nb-btn nb-btn-small nb-btn-danger" data-act="del">删除</button>'}
         </div>
       </div>`
     }).join('')
@@ -351,12 +351,12 @@
     if (!skills.length) { box.innerHTML = '<div class="empty">暂无技能，点击右上角「添加技能」</div>'; return }
     box.innerHTML = skills.map((s, i) => `<div class="card static" data-kind="skill" data-idx="${i}">
       <div class="card-main">
-        <div class="card-title"><span class="card-name">${esc(s.name || '未命名技能')}</span>${s.builtin ? '<span class="tag info">内置</span>' : ''}</div>
+        <div class="card-title"><span class="card-name">${esc(s.name || '未命名技能')}</span>${s.builtin ? '<span class="nb-tag info">内置</span>' : ''}</div>
         <div class="card-desc">${esc(s.description || '（未填写描述，AI 可能不会主动读取该技能）')}</div>
         <div class="card-meta"><span>正文：${(s.content || '').length} 字</span></div>
       </div>
       <div class="card-ops">
-        ${s.builtin ? '<button class="btn small" data-act="view">查看</button><span class="tip">随程序分发，不可修改</span>' : '<button class="btn small" data-act="edit">编辑</button><button class="btn small danger" data-act="del">删除</button>'}
+        ${s.builtin ? '<button class="nb-btn nb-btn-small" data-act="view">查看</button><span class="tip">随程序分发，不可修改</span>' : '<button class="nb-btn nb-btn-small" data-act="edit">编辑</button><button class="nb-btn nb-btn-small nb-btn-danger" data-act="del">删除</button>'}
       </div>
     </div>`).join('')
   }
@@ -447,7 +447,7 @@
   function refreshLimitHints() {
     const l = limitsOf($('f_m_model').value)
     $('ctxHint').textContent = `模型推荐 ${fmtTokens(l.context_length)}，当前 ${fmtTokens($('f_m_ctx').value)}`
-    $('maxHint').innerHTML = `模型推荐 ${fmtTokens(l.max_tokens)}，当前 ${fmtTokens($('f_m_max').value)} <button id="resetLimits" class="btn small" type="button">重置为推荐值（${fmtTokens(l.context_length)} / ${fmtTokens(l.max_tokens)}）</button>`
+    $('maxHint').innerHTML = `模型推荐 ${fmtTokens(l.max_tokens)}，当前 ${fmtTokens($('f_m_max').value)} <button id="resetLimits" class="nb-btn nb-btn-small" type="button">重置为推荐值（${fmtTokens(l.context_length)} / ${fmtTokens(l.max_tokens)}）</button>`
     const r = $('resetLimits')
     if (r) r.onclick = () => { $('f_m_ctx').value = l.context_length; $('f_m_max').value = l.max_tokens; refreshLimitHints() }
   }

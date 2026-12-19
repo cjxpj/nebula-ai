@@ -88,6 +88,15 @@ $读文件 %路% {}$
 如果:%长%>40
     题:$取前字符 40 %题%$
 如果尾
+整:$读配置 %配置文件%$
+续:%整.自动继续%
+如果:%续%==
+    续:true
+如果尾
+次:%整.自动继续次数%
+如果:%次%==
+    次:8
+如果尾
 会:@%会%{
     title:%题%
     created:%时%
@@ -98,8 +107,8 @@ $读文件 %路% {}$
     agent_id:%请求.agent_id%
     context_mode:auto
     permission_mode:auto
-    auto_continue:$读配置 %配置文件% 自动继续 true$
-    auto_continue_max:$读配置 %配置文件% 自动继续次数 8$
+    auto_continue:%续%
+    auto_continue_max:%次%
     memory:
     reasoning_mode:inherit
     reasoning_effort:
