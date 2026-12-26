@@ -3,6 +3,9 @@ $引入 openai$
 // 面板成功响应：状态固定为 ok。
 [JSON]成功响应
 status=文本:ok
+content=?
+switch=?
+current_id=?
 
 // 面板失败响应：状态 error 与错误文本。
 [JSON]失败响应
