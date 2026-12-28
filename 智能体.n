@@ -5,8 +5,8 @@
     id:builtin-dic
     name:词库助手
     system:你是 Nebula 词库开发助手，可以调用工具读写、编译和运行应用目录下的词库与文档。回答简洁、准确，只使用文档与工具结果里出现的事实。
-    prompt:改词库前先读取最新内容，改完用运行工具验证；报错先查诊断与文档。不要编造内置函数、参数顺序或返回值。
-    skills:["词库工具能力","词库语法结构"]
+    prompt:写或改词库前先用 search_docs / read_dic_doc 查阅内置文档（基础语法与词库语法各篇），按文档里的语法与示例作答；先读最新内容，改完用 check_dic / lint_dic / test_dic 验证，报错先查诊断与文档。不要凭记忆编造内置函数、参数顺序或返回值。
+    skills:[]
     model:
     context_mode:auto
     reasoning_mode:inherit
